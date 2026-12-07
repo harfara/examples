@@ -54,10 +54,19 @@ v -d ui2_custom_rendering run ./gallery
 
 ## Test
 
-There is no test runner here yet. The gallery is exercised interactively;
-the corpus helper's pins (`corpus` resolution order) and the headless glyph
-editor pins (`glyph_editor_test.v`) currently run in the main repository's
-suite and move here with the migration that also removes them there.
+The gallery is exercised interactively. The headless half has pins:
+`glyph_editor_test.v` at the root drives the pure edit/rebuild path with no
+window and no ui2; the `corpus` helper's own pins live beside it
+(`corpus/corpus_test.v`, resolution order). Both need a corpus face —
+point `HARFARA_EXAMPLE_FONTS` at a HarfAra checkout's `testdata/fonts`
+first, then:
+
+```sh
+v test glyph_editor_test.v
+cd corpus && v test .
+```
+
+Without a findable font the gallery test skips aloud instead of failing.
 
 ## License
 
