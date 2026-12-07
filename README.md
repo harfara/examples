@@ -52,6 +52,10 @@ native backend is Windows-only:
 v -d ui2_custom_rendering run ./gallery
 ```
 
+A program importing both `gg` and `harfara` does not build (two
+`STB_TRUETYPE_IMPLEMENTATION`s in one C unit), so any viewer stays a
+separate program that knows nothing about text.
+
 ## Test
 
 The gallery is exercised interactively. The headless half has pins:
