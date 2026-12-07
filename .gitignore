@@ -1,0 +1,22 @@
+# Build output
+*.exe
+*.dll
+*.so
+*.dylib
+*.obj
+*.o
+*.a
+*.lib
+*.pdb
+# A Windows build of a V program writes its manifest beside the binary; it is
+# regenerated on every run, so it is output rather than source.
+*.exe.manifest
+.vtmp/
+# What the gallery writes when it runs: the headless selftest report and the
+# error file the window path leaves when it fails to open. Both land in the
+# working directory, so they are named exactly rather than globbed.
+gallery/gallery_selftest.txt
+gallery/gallery_error.txt
+# Renders are output, not source: a run that draws looks the same as a run
+# that changed what it draws if the pictures travel with the code.
+*.png

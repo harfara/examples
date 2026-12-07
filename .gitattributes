@@ -1,0 +1,4 @@
+# This repository is text with LF line endings. Leaving it to
+# core.autocrlf means a fresh Windows checkout can hand back CRLF, which
+# `v fmt` then reports as unformatted while `git diff` shows nothing.
+* text=auto eol=lf
